@@ -1,0 +1,37 @@
+{% load static %}  <!-- MUST be first line. This tells Django "I want to use CSS file" Without am, style.css no go work -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us - Day 5</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> <!-- Link CSS using static tag -->
+</head>
+<body>
+
+    <h2>Contact Form - Day 5 Task</h2>
+
+    {% if success %}  <!-- If views.py sent success=True, show this -->
+        <div class="success">
+            Thanks {{ name }}! We received your message. Check terminal.
+        </div>
+    {% endif %}
+
+    <!-- method="POST" very important. If you no put am, e go be GET and data go show for URL -->
+    <form method="POST">
+        {% csrf_token %}  <!-- Security token. Django requires it for all POST forms. No am = 403 error -->
+        
+        <label>Your Name:</label>
+        <input type="text" name="name" required placeholder="Enter name"> <!-- name="name" must match request.POST.get('name') -->
+
+        <label>Your Email:</label>
+        <input type="email" name="email" required placeholder="Enter email">
+
+        <label>Message:</label>
+        <textarea name="message" required rows="5" placeholder="Your message"></textarea>
+
+        <button type="submit">Send Message</button> <!-- When clicked, browser go do POST to same URL -->
+    </form>
+
+    <p><small>Open terminal to see printed data after submit</small></p>
+
+</body>
+</html>

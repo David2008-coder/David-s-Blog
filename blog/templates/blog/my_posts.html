@@ -1,0 +1,21 @@
+{% extends 'blog/base.html' %}{% block content %}
+<h2>My Posts</h2>
+{% for post in posts %}
+<h3><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h3>
+{% empty %}<p>You have no posts yet.</p>{% endfor %}
+{% endblock %}
+
+
+{% comment %} <h1>My Posts</h1>
+<p>Logged in as: {{ request.user.username }}</p>
+<a href="{% url 'create_post' %}">Create New Post</a>
+<hr>
+{% for post in posts %}
+  <h3>{{ post.title }} - by {{ post.author.username }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  <a href="{% url 'edit_post' post.pk %}">Edit</a> |
+  <a href="{% url 'delete_post' post.pk %}">Delete</a>
+  <hr>
+{% empty %}
+  <p>You have no posts yet. Create one!</p>
+{% endfor %} {% endcomment %}

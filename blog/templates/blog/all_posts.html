@@ -1,0 +1,9 @@
+<h1>All Posts - Public</h1>
+{% for post in posts %}
+  <h3>{{ post.title }} - by {{ post.author.username }}</h3>
+  <p>{{ post.content|truncatewords:20 }}</p>
+  {% if post.author == request.user %}
+    <a href="{% url 'edit_post' post.pk %}">Edit (Mine)</a>
+  {% endif %}
+  <hr>
+{% endfor %}
